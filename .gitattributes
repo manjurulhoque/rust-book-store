@@ -1,6 +1,5 @@
 # Rust
 *.rs linguist-language=Rust
 
-# Optional: exclude generated/dependency files
-target/ linguist-vendored
-node_modules/ linguist-vendored
+# Generated/build files
+target/** linguist-generated
