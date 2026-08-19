@@ -6,7 +6,7 @@ mod app;
 
 #[tokio::main]
 async fn main() {
-    dotenv::dotenv().ok();
+    dotenv().expect("Failed to load .env file");
     let config = shared::config::Config::from_env();
     let state = shared::state::AppState::new(config.clone()).await;
     let app = app::create_app(state.clone());

@@ -1,4 +1,5 @@
 use sqlx::PgPool;
+use sqlx::postgres::PgPoolOptions;
 use crate::shared::config::Config;
 
 #[derive(Clone)]
@@ -9,7 +10,11 @@ pub struct AppState {
 
 impl AppState {
     pub async fn new(config: Config) -> Self {
-        let db = PgPool::connect(&config.database_url).await.unwrap();
-        Self { config, db }
+        let pool = PgPoolOptions::new()
+            .max_connections(100)
+            .connect(&config.database_url)
+            .await
+            .expect("Failed to create database pool");
+        Self { config, db: pool }
     }
 }
