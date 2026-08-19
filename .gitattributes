@@ -1,10 +1,6 @@
 # Rust
 *.rs linguist-language=Rust
 
-# TypeScript
-*.ts linguist-language=TypeScript
-*.tsx linguist-language=TypeScript
-
 # Optional: exclude generated/dependency files
 target/ linguist-vendored
 node_modules/ linguist-vendored
