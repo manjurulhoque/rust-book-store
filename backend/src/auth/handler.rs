@@ -1,7 +1,23 @@
-use axum::{Json, extract::State};
-use crate::shared::state::AppState;
-use crate::auth::dto::{LoginRequest, LoginResponse};
+use axum::{Json, extract::State, http::StatusCode};
+use crate::{
+    auth::dto::{LoginRequest, LoginResponse, RegisterRequest},
+    auth::service,
+    shared::errors::AppError,
+    shared::state::AppState,
+};
 
-pub async fn login(state: State<AppState>, Json(payload): Json<LoginRequest>) -> Json<LoginResponse> {
-    Json(LoginResponse { token: "token".to_string() })
+pub async fn register(
+    State(state): State<AppState>,
+    Json(payload): Json<RegisterRequest>,
+) -> Result<StatusCode, AppError> {
+    service::register(&state.db, payload).await?;
+    Ok(StatusCode::CREATED)
+}
+
+pub async fn login(
+    State(state): State<AppState>,
+    Json(payload): Json<LoginRequest>,
+) -> Result<Json<LoginResponse>, AppError> {
+    let response = service::login(&state.db, &state.config, payload).await?;
+    Ok(Json(response))
 }

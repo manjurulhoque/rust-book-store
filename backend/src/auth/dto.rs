@@ -8,16 +8,13 @@ pub struct LoginRequest {
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct LoginResponse {
-    pub token: String,
+    pub access_token: String,
+    pub refresh_token: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct RegisterRequest {
+    pub name: String,
     pub email: String,
     pub password: String,
-}
-
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct RegisterResponse {
-    pub token: String,
 }
